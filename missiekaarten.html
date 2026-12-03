@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Missiekaarten · De Wolf's Drone Missie Academie</title>
+<link rel="stylesheet" href="studie.css">
+<style>
+.mission-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px;margin:18px 0}
+.mission-card{background:white;border-radius:16px;overflow:hidden;box-shadow:0 6px 21px #173a5718}
+.mission-card img{width:100%;height:160px;object-fit:cover}
+.mission-card .inside{padding:16px}
+.mission-card h2{font-size:1.28rem}
+.mission-card p{line-height:1.5}
+.mission-card label{display:block;font-weight:700;margin:14px 0 6px}
+.mission-card textarea{display:block;width:100%;min-height:74px;padding:10px;font:inherit;border:1px solid #bdd4e5;border-radius:10px;resize:vertical}
+.mission-card .number{font-weight:800;color:#e56b1f}
+.mission-card details{padding:10px 0}
+.mission-card summary{cursor:pointer;color:#154e7b;font-weight:700}
+.mission-card .safety{border-left:4px solid #f47e2f;background:#fff2e5;padding:10px}
+@media print{header,.no-print,button{display:none!important}.mission-grid{display:block}.mission-card{page-break-inside:avoid;box-shadow:none;border:1px solid #ddd;margin:12px 0}.mission-card textarea{min-height:44px}}
+</style></head>
+<body>
+<header><strong>DE WOLF'S DRONE MISSIE ACADEMIE · MISSIEKAARTEN</strong>
+<nav><a href="index.html">Simulator</a><a href="leerboek.html">Leerboek</a><a href="werkboek.html">Werkboek</a><a href="oefenlessen.html">Oefenlessen</a><a href="academy.html">Examens</a></nav></header>
+<main><section class="intro">
+<div><div class="eyebrow">Aanvulling op pagina 51–60 van de PDF's</div><h1>De 10 praktijkmissiekaarten</h1>
+<p>Hier vind je dezelfde tien missieonderwerpen als achter in het papieren leerboek en werkboek. Lees de opdracht, denk na over de veiligheid en vul je antwoorden in. De app onthoudt je antwoorden op dit apparaat.</p>
+<p><strong>De echte dronevluchten voer je alleen uit waar het wettelijk en veilig mag.</strong> Deze simulatie-omgevingen zijn fictief.</p>
+<p><a class="button" href="index.html">Open de vliegsimulator</a> <a class="button secondary" href="leerboek.html">Terug naar de lessen</a></p>
+</div><img src="lesillustraties/cover-strip.jpg" alt="Drone in geïllustreerde omgeving"></section>
+<div class="mission-grid" id="cards"></div>
+<section class="intro" style="display:block"><h2>Hoe beoordeel je de missie?</h2>
+<p>Controleer de route, de foto-opdracht, je gekozen camerastandpunt, de veiligheid en een beheerste landing. Een correct ingevulde kaart is een voorbereiding op de virtuele vlucht, geen vrijstelling van regels voor buitenvliegen.</p>
+</section>
+</main><footer>De Wolf's Drone Missie Academie · 49 leerlessen + 10 missiekaarten · editie december 2026</footer>
+<script src="studie-data.js"></script><script>
+(()=>{'use strict';
+const host=document.getElementById('cards');
+const missions=window.DW_STUDIE?.missions||[];
+const mk=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt)e.textContent=txt;return e};
+missions.forEach((m,i)=>{
+const card=mk('article','mission-card');
+card.id='missie-'+(i+1);
+const image=mk('img');image.src='lesillustraties/'+m.image+'-strip.jpg';image.alt='Illustratie: '+m.title;image.loading='lazy';
+const inner=mk('div','inside');
+inner.append(mk('div','number','MISSIE '+(i+1)),mk('h2','',m.title));
+for(const [heading,body] of [['Vliegopdracht',m.flight],['Foto-opdracht',m.photo],['Veiligheid',m.safety]]){
+const h=mk('h3','',heading),p=mk('p',heading==='Veiligheid'?'safety':'',body);inner.append(h,p);
+}
+for(const [j,label] of ['Mijn route: hoe vlieg ik deze missie?','Mijn foto: wat moet ik duidelijk in beeld brengen?','Veiligheid: waarop moet ik letten?'].entries()){
+const lab=mk('label','',label),ta=mk('textarea');
+const key='dw-missiekaart-'+(i+1)+'-'+j;lab.htmlFor=key;ta.id=key;ta.placeholder='Schrijf je antwoord...';
+try{ta.value=localStorage.getItem(key)||''}catch{}
+ta.addEventListener('input',()=>{try{localStorage.setItem(key,ta.value)}catch{}});
+inner.append(lab,ta);
+}
+const p=mk('p','no-print');const a=mk('a','button secondary','Vlieg deze missie');a.href='index.html';p.append(a);inner.append(p);
+card.append(image,inner);host.append(card);
+});
+})();
+</script></body></html>
